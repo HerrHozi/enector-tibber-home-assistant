@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="664" viewBox="0 0 1120 664" role="img" aria-labelledby="title desc">
+<title id="title">From Tibber prices to a local charging schedule</title>
+<desc id="desc">The dashboard and Tibber feed Home Assistant. The planner exchanges a weekly schedule with the KSEM, which controls an ENECTOR over RS485. A separate path controls the PLENTICORE battery. The example permits charging between 02:45 and 06:30.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10253c"/><stop offset="1" stop-color="#091322"/></linearGradient>
+<marker id="a0" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path fill="#51e1c4" d="M0 0L7 3.5 0 7Z"/></marker>
+<marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path fill="#ffbf69" d="M0 0L7 3.5 0 7Z"/></marker>
+<style>
+text{font-family:Segoe UI,Arial,sans-serif;fill:#eff7ff}
+.title{font-size:30px;font-weight:700}
+.cap{font-size:15px;letter-spacing:2px;fill:#abcae3;font-weight:700}
+.name{font-weight:600;font-size:21px}
+.note{font-size:17px;fill:#c4d9ea}
+.flow{stroke:#51e1c4;marker-end:url(#a0)}
+.both{marker-start:url(#a0)}
+.battery{stroke:#ffbf69;stroke-dasharray:7 6;marker-start:url(#a1);marker-end:url(#a1)}
+</style>
+</defs>
+<rect width="1120" height="664" rx="22" fill="url(#bg)"/>
+<text x="36" y="52" class="title">Tibber charging for KOSTAL ENECTOR</text>
+<text x="36" y="85" class="note">Home Assistant selects the times. The KSEM runs the weekly schedule.</text>
+<rect x="32" y="115" width="268" height="361" rx="18" fill="#152c43" stroke="#37536c"/><text x="54" y="148" class="cap">INPUTS</text>
+<rect x="330" y="115" width="405" height="361" rx="18" fill="#152c43" stroke="#37536c"/><text x="352" y="148" class="cap">HOME ASSISTANT</text>
+<rect x="765" y="115" width="323" height="361" rx="18" fill="#152c43" stroke="#37536c"/><text x="787" y="148" class="cap">LOCAL DEVICES</text>
+<rect x="50" y="172" width="232" height="92" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="67" y="204">Tibber</text><text class="note" x="67" y="231">15-minute prices</text>
+<rect x="50" y="314" width="232" height="92" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="67" y="346">Dashboard</text><text class="note" x="67" y="373">Preview and apply</text>
+<rect x="351" y="172" width="363" height="136" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="368" y="204">Charging planner</text><text class="note" x="368" y="231">Block, flexible or manual</text><text class="note" x="368" y="258">Write plan and verify readback</text><text class="note" x="368" y="285">Check every 5 minutes</text>
+<rect x="351" y="372" width="363" height="82" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="368" y="404">Battery control</text><text class="note" x="368" y="431">Separate discharge setting</text>
+<rect x="783" y="172" width="287" height="82" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="800" y="204">KSEM G1</text><text class="note" x="800" y="231">Time Mode · Power / Lock</text>
+<rect x="783" y="285" width="287" height="67" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="800" y="326">ENECTOR · 11 kW</text>
+<rect x="783" y="372" width="287" height="82" rx="12" fill="#203e58" stroke="#52738c"/><text class="name" x="800" y="404">PLENTICORE plus</text><text class="note" x="800" y="431">Whole-house discharge</text>
+<g fill="none" stroke-width="2.6">
+<path class="flow" d="M282 217H349"/>
+<path class="flow" d="M282 345H316V280H349"/>
+<path class="battery" d="M285 382H316V412H348"/>
+<path class="flow both" d="M717 211H780"/>
+<path class="flow" d="M926 254V282"/>
+<path class="battery" d="M717 412H780"/>
+</g>
+<text x="941" y="275" class="note">RS485</text>
+<text x="367" y="343" class="note">HTTPS / WSS · local KSEM link</text>
+<text x="36" y="518" class="cap">EXAMPLE NIGHT  /  36 QUARTERS</text>
+<text x="1084" y="518" text-anchor="end" class="note">15 quarters of Power · 3 h 45 min</text>
+<rect x="38" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="67" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="96" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="125" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="154" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="183" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="212" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="241" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="270" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="299" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="328" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="357" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="386" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="415" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="444" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="473" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="502" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="531" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="560" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="589" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="618" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="647" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="676" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="705" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="734" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="763" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="792" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="821" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="850" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="879" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="908" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="937" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="966" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="995" y="542" width="26" height="34" rx="4" fill="#51e1c4"/>
+<rect x="1024" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<rect x="1053" y="542" width="26" height="34" rx="4" fill="#45627d"/>
+<text x="38" y="605" class="note" text-anchor="start">22:00</text><text x="270" y="605" class="note" text-anchor="middle">00:00</text><text x="589" y="605" class="note" text-anchor="middle">02:45</text><text x="1024" y="605" class="note" text-anchor="end">06:30</text><text x="1082" y="605" class="note" text-anchor="end">07:00</text>
+<text x="38" y="640" class="note">Lock · charging blocked</text>
+<text x="589" y="640" class="note" style="fill:#51e1c4">Power · charging allowed</text>
+</svg>
