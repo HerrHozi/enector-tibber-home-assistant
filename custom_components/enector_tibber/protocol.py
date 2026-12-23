@@ -85,6 +85,8 @@ def wallbox(data):
         0x100010400FF: ("evse_power", 1000),
         0x100010800FF: ("evse_energy", 1000000),
     }
+    for phase, code in enumerate(CURRENT, 1):
+        scales[code] = (f"evse_current_l{phase}", 1000)
     for n, w, item in fields(record.get(2, b"")):
         if w != 2 or n not in (4, 5):
             continue
@@ -103,4 +105,13 @@ def wallbox(data):
                 for a, t, value in fields(pair.get(2, b"")):
                     if (a, t) == (1, 0) and value < 2**63:
                         result[pair[1].decode()] = value
+    # Allocate measured real power by current, assuming similar voltage and
+    # power factor on each phase. Never borrow samples from the grid stream.
+    currents = [result.get(f"evse_current_l{i}") for i in (1, 2, 3)]
+    power = result.get("evse_power")
+    if power is not None and None not in currents:
+        total = sum(currents)
+        if total or power == 0:
+            for i, current in enumerate(currents, 1):
+                result[f"evse_estimate_l{i}"] = power * current / total if total else 0
     return result

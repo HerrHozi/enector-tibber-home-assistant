@@ -36,12 +36,15 @@
                 },
                 {
                   "type": "entities",
-                  "title": "Power per phase",
+                  "title": "ENECTOR · measured current and estimated power",
                   "show_header_toggle": false,
                   "entities": [
-                    "sensor.enector_charging_power_l1",
-                    "sensor.enector_charging_power_l2",
-                    "sensor.enector_charging_power_l3",
+                    "sensor.enector_charging_current_l1",
+                    "sensor.enector_charging_current_l2",
+                    "sensor.enector_charging_current_l3",
+                    "sensor.enector_estimated_power_l1",
+                    "sensor.enector_estimated_power_l2",
+                    "sensor.enector_estimated_power_l3",
                     "sensor.enector_overload_protection"
                   ]
                 }

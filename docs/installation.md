@@ -2,7 +2,9 @@
 
 [Overview](../README.md) · [Operator guide](operation.md) · [Protocol and limitations](implementation.md)
 
-This is a manual installation for one KSEM G1 and one ENECTOR. Version 0.1.0 is a community port. The reference installation used firmware 2.7.2. The packaged version needs commissioning on your own hardware. Its embedded web endpoints may change.
+This is a manual installation for one KSEM G1 and one ENECTOR. Version 0.1.1 is a community port. The reference installation used firmware 2.7.2. The packaged version needs commissioning on your own hardware. Its embedded web endpoints may change.
+
+For an upgrade from 0.1.0, replace the component files, restart Core and update the phase card in your dashboard using the new example. The old REST phase power entities can stay at zero during charging. Use the new charging current and estimated power entities instead.
 
 ## 1. Prepare
 

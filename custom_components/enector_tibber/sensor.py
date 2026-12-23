@@ -51,6 +51,29 @@ EVSE = tuple(
 )
 
 
+EVSE += tuple(
+    SensorEntityDescription(
+        key=f"evse_{kind}_l{phase}",
+        name=f"ENECTOR {label} L{phase}",
+        native_unit_of_measurement=unit,
+        device_class=device_class,
+        suggested_display_precision=precision,
+        state_class=SensorStateClass.MEASUREMENT,
+    )
+    for kind, label, unit, device_class, precision in (
+        (
+            "current",
+            "Charging current",
+            UnitOfElectricCurrent.AMPERE,
+            SensorDeviceClass.CURRENT,
+            2,
+        ),
+        ("estimate", "Estimated power", UnitOfPower.WATT, SensorDeviceClass.POWER, 0),
+    )
+    for phase in (1, 2, 3)
+)
+
+
 DETAILS = tuple(
     SensorEntityDescription(key=key, name="ENECTOR " + label)
     for key, label in (

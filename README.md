@@ -24,6 +24,10 @@ The [custom component](custom_components/enector_tibber) includes pinned HTTPS/W
 
 **Experimental community port.** The default write guard requires an unplugged vehicle. The public package has offline tests. Hardware observations below refer to the original installation.
 
+### Wallbox phase readings
+
+The Wallbox view shows measured ENECTOR currents in A and estimated real power in W. Each estimate uses the same EVSE WebSocket frame and equals total charging power × phase current / sum of phase currents. This assumes similar phase voltages and power factors. Missing inputs or positive power with zero total current leave estimates unavailable. The Today view shows separate whole-house grid measurements. Use the measured total for energy accounting.
+
 ## Try it offline
 
 Use Python 3.10+ and an IANA time zone database. On systems without one, install the Python `tzdata` package. Run these commands from the repository root.
