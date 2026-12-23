@@ -1,0 +1,10 @@
+{
+  "domain": "enector_tibber",
+  "name": "ENECTOR Tibber",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/HerrHozi/enector-tibber-home-assistant",
+  "iot_class": "local_polling",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -14,7 +14,7 @@ The reference deployment extends a local Home Assistant KSEM integration. The da
 | KSEM G1 | Store the weekly plan and report the active mode |
 | PLENTICORE plus | Confirm the inverter's battery control setting |
 
-The offline module implements the first row. The remaining rows document the installed design for a site-specific implementation.
+See the [component](../custom_components/enector_tibber), [dashboard](../dashboard/wallbox.yaml) and [installation guide](installation.md). The root-level offline example is independent of the Home Assistant runtime.
 
 ## From prices to a plan
 
@@ -59,7 +59,7 @@ The embedded editor used whole hours. API readback preserved minutes 15, 30 and 
 
 The reference inverter has a dedicated week of 672 discharge-blocking quarters. Enabling its time control blocks discharge for every household load while allowing surplus charging. A different existing inverter schedule must be preserved. Never assume that enabling time control by itself creates a discharge block.
 
-The two dashboard controls share a script. It shows a pending state, changes the battery usage selection, waits briefly and requests a fresh read from the existing PLENTICORE select coordinator. A bounded regular entity refresh is the fallback. The adapter depends on Home Assistant internals and needs revalidation after updates. No predicted state is displayed as confirmed.
+The optional discharge switch exposes a pending state, changes the battery usage selection, waits briefly and requests a fresh read from the existing PLENTICORE select coordinator. A regular entity refresh is the fallback when the coordinator is unavailable. The adapter depends on Home Assistant internals and needs revalidation after updates. Verify the program independently on the inverter.
 
 ## Verification scope
 

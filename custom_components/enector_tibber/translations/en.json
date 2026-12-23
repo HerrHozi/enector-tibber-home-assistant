@@ -1,0 +1,38 @@
+{
+  "title": "ENECTOR Tibber",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to KSEM over HTTPS",
+        "data": {
+          "host": "KSEM hostname or IPv4 address",
+          "fingerprint": "Verified SHA-256 certificate fingerprint",
+          "username": "KSEM username",
+          "password": "KSEM password",
+          "client_id": "OAuth client ID",
+          "client_secret": "OAuth client secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login rejected. Check account and OAuth client.",
+      "cannot_connect": "Check host, fingerprint and HTTPS connectivity."
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "single_instance_allowed": "Only one KSEM is supported."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Write protection and optional battery",
+        "description": "Disabling test mode permits writes with a vehicle connected. Only enter a PLENTICORE select ID after verifying the dedicated whole-house discharge block schedule.",
+        "data": {
+          "testing": "Require unplugged vehicle for writes",
+          "battery": "Verified battery usage select entity ID (optional)"
+        }
+      }
+    }
+  }
+}

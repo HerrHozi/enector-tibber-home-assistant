@@ -1,0 +1,381 @@
+{
+  "title": "ENECTOR",
+  "views": [
+    {
+      "title": "Wallbox",
+      "path": "wallbox",
+      "cards": [
+        {
+          "type": "vertical-stack",
+          "cards": [
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "markdown",
+                  "content": "## KOSTAL ENECTOR\n{% set code = states('sensor.enector_status_code') %}\n{{ 'No vehicle connected' if code == '1' else 'Check vehicle status · ' ~ code }}"
+                },
+                {
+                  "type": "history-graph",
+                  "hours_to_show": 12,
+                  "entities": [
+                    "sensor.enector_charging_power"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Session",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.enector_charging_power",
+                    "sensor.enector_session_energy",
+                    "sensor.enector_session_duration",
+                    "sensor.enector_status_code",
+                    "sensor.enector_error_code"
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "title": "Power per phase",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "sensor.enector_charging_power_l1",
+                    "sensor.enector_charging_power_l2",
+                    "sensor.enector_charging_power_l3",
+                    "sensor.enector_overload_protection"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "vertical-stack",
+              "cards": [
+                {
+                  "type": "entities",
+                  "title": "Charging plan · 15 minutes",
+                  "show_header_toggle": false,
+                  "entities": [
+                    "select.enector_plan_strategy",
+                    "select.enector_plan_earliest",
+                    "select.enector_plan_deadline",
+                    "select.enector_plan_duration"
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "{% set p = 'select.enector_plan_strategy' %}\n**{{ state_attr(p,'strategy') }} · {{ 'Active' if state_attr(p,'active') else 'Preview only' }}**\n\n{{ state_attr(p,'notice') or '' }}\n\n{{ state_attr(p,'window') or '' }} {{ state_attr(p,'reason') or '' }}\n\n**Power** {{ state_attr(p,'plan') or 'Preview to calculate' }}\n\n{{ state_attr(p,'price') or '' }}\n\n{% set upcoming = (state_attr(p,'times') or []) | selectattr('1','gt',as_timestamp(now())) | list %}\n{% if upcoming %}Current or next interval · {{ upcoming[0][0] | timestamp_custom('%a %H:%M') }} – {{ upcoming[0][1] | timestamp_custom('%a %H:%M') }}{% endif %}\n\n{% if state_attr(p,'edited') %}Draft changes pending{% endif %}\n\n{{ state_attr(p,'preview') or '' }}"
+                },
+                {
+                  "type": "grid",
+                  "columns": 2,
+                  "square": false,
+                  "cards": [
+                    {
+                      "type": "button",
+                      "name": "Preview",
+                      "icon": "mdi:calendar-search",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "button.press",
+                        "target": {
+                          "entity_id": "button.enector_plan_preview"
+                        },
+                        "data": {}
+                      }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "condition": "state",
+                          "entity": "button.enector_plan_start",
+                          "state_not": "unavailable"
+                        }
+                      ],
+                      "card": {
+                        "type": "button",
+                        "name": "Start",
+                        "icon": "mdi:play-circle",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "button.press",
+                          "target": {
+                            "entity_id": "button.enector_plan_start"
+                          },
+                          "data": {},
+                          "confirmation": {
+                            "text": "Confirm Start?"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "condition": "state",
+                      "entity": "button.enector_plan_start",
+                      "state": "unavailable"
+                    }
+                  ],
+                  "card": {
+                    "type": "grid",
+                    "columns": 2,
+                    "square": false,
+                    "cards": [
+                      {
+                        "type": "button",
+                        "name": "Recalculate",
+                        "icon": "mdi:refresh",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "button.press",
+                          "target": {
+                            "entity_id": "button.enector_plan_recalculate"
+                          },
+                          "data": {},
+                          "confirmation": {
+                            "text": "Confirm Recalculate?"
+                          }
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "name": "Stop",
+                        "icon": "mdi:stop-circle",
+                        "tap_action": {
+                          "action": "perform-action",
+                          "perform_action": "button.press",
+                          "target": {
+                            "entity_id": "button.enector_plan_stop"
+                          },
+                          "data": {},
+                          "confirmation": {
+                            "text": "Restore the original weekly schedule? It may permit charging."
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "vertical-stack",
+          "cards": [
+            {
+              "type": "markdown",
+              "content": "## Charging settings\n**Operating mode** · {{ states('select.enector_operating_mode') }}\n\n**Current permission** · {{ states('sensor.enector_permission') }}\n\n**Source** · {{ states('sensor.enector_mode_source') }}"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "button",
+                  "name": "Lock Mode",
+                  "icon": "mdi:lock",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "select.select_option",
+                    "target": {
+                      "entity_id": "select.enector_operating_mode"
+                    },
+                    "data": {
+                      "option": "Lock Mode"
+                    },
+                    "confirmation": {
+                      "text": "Confirm Lock Mode?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Power Mode",
+                  "icon": "mdi:flash",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "select.select_option",
+                    "target": {
+                      "entity_id": "select.enector_operating_mode"
+                    },
+                    "data": {
+                      "option": "Power Mode"
+                    },
+                    "confirmation": {
+                      "text": "Confirm Power Mode?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Solar Pure Mode",
+                  "icon": "mdi:weather-sunny",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "select.select_option",
+                    "target": {
+                      "entity_id": "select.enector_operating_mode"
+                    },
+                    "data": {
+                      "option": "Solar Pure Mode"
+                    },
+                    "confirmation": {
+                      "text": "Confirm Solar Pure Mode?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Time Mode",
+                  "icon": "mdi:clock-outline",
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "select.select_option",
+                    "target": {
+                      "entity_id": "select.enector_operating_mode"
+                    },
+                    "data": {
+                      "option": "Time Mode"
+                    },
+                    "confirmation": {
+                      "text": "Confirm Time Mode?"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "state",
+                  "entity": "select.enector_operating_mode",
+                  "state": "Solar Pure Mode"
+                }
+              ],
+              "card": {
+                "type": "entities",
+                "title": "Solar Pure preference",
+                "show_header_toggle": false,
+                "entities": [
+                  "switch.enector_solar_battery"
+                ]
+              }
+            },
+            {
+              "type": "conditional",
+              "conditions": [
+                {
+                  "condition": "state",
+                  "entity": "switch.enector_discharge_block",
+                  "state": [
+                    "on",
+                    "off"
+                  ]
+                }
+              ],
+              "card": {
+                "type": "vertical-stack",
+                "cards": [
+                  {
+                    "type": "markdown",
+                    "content": "{% set b = 'switch.enector_discharge_block' %}\n{% if state_attr(b,'pending') %}🟡 Updating battery setting\n{% elif is_state(b,'on') %}🔴 Home battery discharge blocked\n{% elif is_state(b,'off') %}🟢 Home battery discharge allowed\n{% else %}Home battery control unavailable{% endif %}"
+                  },
+                  {
+                    "type": "conditional",
+                    "conditions": [
+                      {
+                        "condition": "state",
+                        "entity": "switch.enector_discharge_block",
+                        "state": "off"
+                      }
+                    ],
+                    "card": {
+                      "type": "button",
+                      "name": "Block whole-house discharge",
+                      "icon": "mdi:home-battery",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "switch.turn_on",
+                        "target": {
+                          "entity_id": "switch.enector_discharge_block"
+                        },
+                        "data": {},
+                        "confirmation": {
+                          "text": "Confirm Block whole-house discharge?"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "conditional",
+                    "conditions": [
+                      {
+                        "condition": "state",
+                        "entity": "switch.enector_discharge_block",
+                        "state": "on"
+                      }
+                    ],
+                    "card": {
+                      "type": "button",
+                      "name": "Release whole-house discharge",
+                      "icon": "mdi:home-battery",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "switch.turn_off",
+                        "target": {
+                          "entity_id": "switch.enector_discharge_block"
+                        },
+                        "data": {},
+                        "confirmation": {
+                          "text": "Confirm Release whole-house discharge?"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "markdown",
+          "content": "{% set p = 'sensor.enector_price' %}\n## Tibber · {{ states(p) }} ct/kWh\n{% for day in ['today','tomorrow'] %}\n**{{ day | title }}**\n{% set values = state_attr(p,day) or [] %}\n{% set valid = values | reject('none') | list %}\n{% if valid %}\n{% set lo = valid | min %}{% set hi = valid | max %}\n{{ lo | round(2) }} – {{ hi | round(2) }} ct/kWh\n{% for group in values | batch(24) %}\n`{{ '%02d' | format(loop.index0 * 6) }}  {% for v in group %}{{ '·' if v is none else '▁▂▃▄▅▆▇█'[((v-lo)*7/([hi-lo,0.001]|max))|int] }}{% endfor %}`\n{% endfor %}\n{% else %}No published prices{% endif %}\n{% endfor %}\n\nEach bar covers 15 minutes. Dots mark gaps. Rows count elapsed hours from local midnight.\n\n**Best upcoming starts · all published prices**\n{% for h in [1,2,4] %}\n{{ h }} h · {{ state_attr(p,'best_' ~ h ~ 'h') or 'Waiting' }}\n{% endfor %}"
+        }
+      ]
+    },
+    {
+      "title": "Today",
+      "path": "today",
+      "cards": [
+        {
+          "type": "markdown",
+          "content": "{% set b = 'switch.enector_discharge_block' %}\n{% if state_attr(b,'pending') %}🟡 Updating battery setting\n{% elif is_state(b,'on') %}🔴 Home battery discharge blocked\n{% elif is_state(b,'off') %}🟢 Home battery discharge allowed\n{% else %}Home battery control unavailable{% endif %}"
+        },
+        {
+          "type": "entities",
+          "title": "Grid · positive import",
+          "show_header_toggle": false,
+          "entities": [
+            "sensor.enector_grid_power_l1",
+            "sensor.enector_grid_power_l2",
+            "sensor.enector_grid_power_l3",
+            "sensor.enector_grid_current_l1",
+            "sensor.enector_grid_current_l2",
+            "sensor.enector_grid_current_l3"
+          ]
+        },
+        {
+          "type": "markdown",
+          "content": "{% set p = 'sensor.enector_price' %}\n## Tibber · {{ states(p) }} ct/kWh\n{% for day in ['today','tomorrow'] %}\n**{{ day | title }}**\n{% set values = state_attr(p,day) or [] %}\n{% set valid = values | reject('none') | list %}\n{% if valid %}\n{% set lo = valid | min %}{% set hi = valid | max %}\n{{ lo | round(2) }} – {{ hi | round(2) }} ct/kWh\n{% for group in values | batch(24) %}\n`{{ '%02d' | format(loop.index0 * 6) }}  {% for v in group %}{{ '·' if v is none else '▁▂▃▄▅▆▇█'[((v-lo)*7/([hi-lo,0.001]|max))|int] }}{% endfor %}`\n{% endfor %}\n{% else %}No published prices{% endif %}\n{% endfor %}\n\nEach bar covers 15 minutes. Dots mark gaps. Rows count elapsed hours from local midnight.\n\n**Best upcoming starts · all published prices**\n{% for h in [1,2,4] %}\n{{ h }} h · {{ state_attr(p,'best_' ~ h ~ 'h') or 'Waiting' }}\n{% endfor %}"
+        }
+      ]
+    }
+  ]
+}

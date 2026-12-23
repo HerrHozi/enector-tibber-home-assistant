@@ -2,7 +2,7 @@
 
 Plan EV charging in **15-minute intervals** and let a KOSTAL Smart Energy Meter (KSEM G1) run the schedule locally. Home Assistant compares Tibber prices and sends a weekly plan containing only **Power** and **Lock**. You can close the dashboard after applying the plan.
 
-[Implementation](docs/implementation.md) · [Operator guide](docs/operation.md) · [Codex prompt](prompts/codex.md) · [Offline planner](planner.py)
+**[Install the integration](docs/installation.md)** · [Wallbox dashboard](dashboard/wallbox.yaml) · [Implementation](docs/implementation.md) · [Operator guide](docs/operation.md) · [Codex prompt](prompts/codex.md)
 
 ![Tibber prices and dashboard settings feed a Home Assistant planner. The KSEM schedules the ENECTOR. A separate PLENTICORE control manages household battery discharge.](docs/architecture.svg)
 
@@ -18,7 +18,13 @@ At 23:35 you want 3 hours 45 minutes of charging before 07:00. Your preferred wi
 
 **Time Mode + Lock is normal.** Time Mode tells you who controls the wallbox. Lock tells you what the schedule permits right now. Power permits charging, but the car may draw less or no current.
 
-## Try it locally
+## Home Assistant
+
+The [custom component](custom_components/enector_tibber) includes pinned HTTPS/WSS access, telemetry, mode controls, a persistent scheduler and optional PLENTICORE discharge control. The dashboard uses built-in cards. Start with the [installation and commissioning guide](docs/installation.md). You need your own KSEM login, OAuth client credentials and verified certificate fingerprint.
+
+**Experimental community port.** The default write guard requires an unplugged vehicle. The public package has offline tests. Hardware observations below refer to the original installation.
+
+## Try it offline
 
 Use Python 3.10+ and an IANA time zone database. On systems without one, install the Python `tzdata` package. Run these commands from the repository root.
 
@@ -27,7 +33,7 @@ python demo.py
 python -m unittest -v
 ```
 
-The example uses synthetic prices and makes no network requests. This repository provides a runnable scheduling reference and a guide to the Home Assistant deployment. The live device adapter, private dashboard exports and credentials are excluded. Copying these files alone will not install a Home Assistant integration.
+The [example](demo.py) uses synthetic prices and makes no network requests. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution.
 
 ## Before enabling automatic charging
 
