@@ -4,6 +4,14 @@ Plan EV charging in **15-minute intervals** and let a KOSTAL Smart Energy Meter 
 
 **[Install the integration](docs/installation.md)** · [Wallbox dashboard](dashboard/wallbox.yaml) · [Implementation](docs/implementation.md) · [Operator guide](docs/operation.md) · [Codex prompt](prompts/codex.md)
 
+## Wallbox dashboard
+
+[![German Home Assistant dashboard showing an ENECTOR charging at 10.7 kW, measured phase currents, estimated phase power and Tibber prices.](docs/wallbox-dashboard.png)](docs/wallbox-dashboard.png)
+
+*The German reference installation during a charging session. The [English dashboard](dashboard/wallbox.yaml) uses built-in Home Assistant cards and has a different layout.*
+
+## Architecture
+
 ![Tibber prices and dashboard settings feed a Home Assistant planner. The KSEM schedules the ENECTOR. A separate PLENTICORE control manages household battery discharge.](docs/architecture.svg)
 
 ## A late start, worked through
